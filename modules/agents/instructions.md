@@ -19,8 +19,8 @@ Invoke the `principles` skill before you shape any solution and while you implem
 
 - **Change anything dot manages through dot.** Many files under `~` are symlinks into it, and `readlink` shows which. Install apps and CLI tools with Homebrew, declared in a dot module, not with a curl script, a language package manager, or a manual download.
 - **Dot is public.** Private config for the work machine goes in `~/Code/dot-work` (`hubermjonathan/dot-work`, private).
-- **Global skills go in `~/Code/skills`** (`hubermjonathan/skills`, public), and work skills go in `~/Code/skills-work` (`hubermjonathan/skills-work`, private). A skill for one project stays in that project's repo.
-- **Every change to these four repos lands as a PR in its repo**, following that repo's `AGENTS.md`.
+- **Global skills go in `~/Code/skills`** (`hubermjonathan/skills`, public). Work skills go where `~/.agents/AGENTS.local.md` says. A skill for one project stays in that project's repo.
+- **Every change to these repos lands as a PR in its repo**, following that repo's `AGENTS.md`.
 - **Secrets go in `~/.zshrc.secrets`**, which every shell loads, never in a repo.
 - **To serve something I can open from my phone or another machine**, bind it to all interfaces and give me `http://<this machine's Tailscale name>:<port>`. `tailscale status` lists the names.
 
