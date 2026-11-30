@@ -51,8 +51,7 @@
   "enabledPlugins": {
     "engineering@hubermjonathan": true,
     "communication@hubermjonathan": true,
-    "agents@hubermjonathan": true,
-    "design-profile@hubermjonathan": true
+    "agents@hubermjonathan": true
   },
   "extraKnownMarketplaces": {
     "hubermjonathan": {
