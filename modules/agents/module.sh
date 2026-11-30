@@ -2,7 +2,7 @@ link instructions.md ~/.claude/CLAUDE.md
 link claude/settings.json ~/.claude/settings.json
 link claude/scripts ~/.claude/scripts
 link hooks ~/.agents/hooks
-formula jq node qrencode
+formula jq node
 check plugin-marketplace 'test -d ~/.claude/plugins/marketplaces/hubermjonathan'
 check technical-writing-skill 'ls ~/.claude/plugins/cache/hubermjonathan/communication/*/skills/technical-writing/SKILL.md >/dev/null 2>&1'
 post_link install-claude 'command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash'
