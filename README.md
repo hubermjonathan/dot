@@ -63,7 +63,7 @@ scripts/test.sh   # runs bin/dot against a fixture repo and a temporary HOME
 | `macos`   | Dock, Finder, menu bar, Terminal's Basic profile, dark mode, monday week start, mouse tracking speed with pointer acceleration off, wallpaper, profile picture, and Zoom background images under `~/Pictures`, Chrome as the default browser; Touch ID for `sudo` (`pam_tid.so` in `/etc/pam.d/sudo_local`) |
 | `server`  | Tools for a Mac that hosts services: colima, docker, docker-compose (linked as the `docker compose` plugin), and go; `imsg` for the [`blue-bubbles`](https://github.com/hubermjonathan/blue-bubbles) gateway; Google Drive |
 | `tailscale` | Tailscale, started at boot; joins the network on `dot install` |
-| `t3code`  | T3 Code app and its server `settings.json`, which starts Claude through `bin/t3-claude` so Claude loads `~/.zshenv` |
+| `t3code`  | T3 Code app, opened at login by the `dot.t3code` launch agent, and its server `settings.json`, which starts Claude through `bin/t3-claude` so Claude loads `~/.zshenv` |
 | `tmux`    | `.tmux.conf` |
 | `vim`     | `.vimrc` and its plugins, including the 256noir colorscheme, cloned as Vim packages |
 | `zsh`     | `.zshrc`, `.zshenv`, the `conf.d/` auto-discovery directory, and the `dot.caf` LaunchDaemon behind `caf` |
