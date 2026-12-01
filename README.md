@@ -61,6 +61,7 @@ scripts/test.sh   # runs bin/dot against a fixture repo and a temporary HOME
 | `git`     | `.gitconfig` (incl. `core.excludesFile`), global `.gitignore`, `gh` CLI, `gh auth login` on provision |
 | `handy`   | Handy speech-to-text: merges `handy.json` into Handy's `settings_store.json` (parakeet model, right-option hotkey, Ollama post-processing with a prompt that cleans up dictation) and restarts Handy on link; installs `hf` and Ollama, and pulls `gemma4:12b-mlx`, on install |
 | `macos`   | Dock, Finder, menu bar, Terminal's Basic profile, dark mode, monday week start, mouse tracking speed with pointer acceleration off, wallpaper, profile picture, and Zoom background images under `~/Pictures`, Chrome as the default browser; Touch ID for `sudo` (`pam_tid.so` in `/etc/pam.d/sudo_local`) |
+| `server`  | Tools for a Mac that hosts services: colima, docker, docker-compose (linked as the `docker compose` plugin), and go; `imsg` for the [`blue-bubbles`](https://github.com/hubermjonathan/blue-bubbles) gateway; Google Drive |
 | `tailscale` | Tailscale, started at boot; joins the network on `dot install` |
 | `t3code`  | T3 Code app and its server `settings.json`, which starts Claude through `bin/t3-claude` so Claude loads `~/.zshenv` |
 | `tmux`    | `.tmux.conf` |
