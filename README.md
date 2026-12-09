@@ -20,7 +20,7 @@ Each subdirectory under `modules/` is a self-contained module: a `module.sh` plu
 ```bash
 dot link [module...]      # Create symlinks, then run post_link steps
 dot install [module...]   # Install brew formulae and casks, then run provision steps
-dot status [module...]    # Check every link and health check, and print only problems
+dot status [module...]    # Check every link, health check, and uncommitted change, and print only problems
 dot status --orphans      # List stray symlinks into dot's and listed repos' modules (slow)
 dot pull                  # Fast-forward main in dot and each listed repo, then apply the modules that changed
 dot push <message>        # Open a PR from each checkout's uncommitted changes
@@ -32,7 +32,7 @@ Module args are optional. Omit them to act on every module. A name with no modul
 
 Each step prints its name, and its output streams to the terminal. It reads from the terminal too, so prompts work. When the run has no terminal at all, as under the `dot.pull` agent, no one can answer a prompt, so a step gets 120 seconds, or `DOT_STEP_SECONDS`. Then `dot` kills the step and the processes it started, and prints `timed out after <n> seconds`. When a step fails, `dot` prints `✗ <step> failed` and goes on with the next step and module.
 
-`dot status` prints nothing for what's healthy. Each problem gets one `✗` line under its module's name: a link that's missing, points somewhere else, is broken, or isn't a symlink, and each health check that fails. When a real file sits where a link should be, it also prints `diff -u` of the repo file against it. With no problems, it prints `all healthy`.
+`dot status` prints nothing for what's healthy. Each problem gets one `✗` line under its module's name: a link that's missing, points somewhere else, is broken, or isn't a symlink, and each health check that fails. When a real file sits where a link should be, it also prints `diff -u` of the repo file against it. With no module named, it also lists each checkout's uncommitted changes under the checkout's path, as `git status --short` shows them. These are the changes `dot push` would commit, and a fresh setup would lose them until they merge. With no problems, it prints `all healthy`.
 
 `dot status --orphans` walks `~`, except `~/Library`, for symlinks into the `modules/` of any checkout or worktree of dot or a listed repo, such as T3 Code's under `~/.t3/worktrees/dot`, that no module declares. It matches a checkout by its folder's name. A skipped module's links count as declared. It only reports them. Remove one with `rm`.
 
