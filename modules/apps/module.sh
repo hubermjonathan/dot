@@ -1,2 +1,2 @@
 formula dust
-cask bitwarden google-chrome spotify
+cask bitwarden claude google-chrome spotify
