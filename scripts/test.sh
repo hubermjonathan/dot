@@ -122,6 +122,9 @@ o=$(dot pull 2>&1); code=$?
 ok "pull moves conflicting uncommitted changes to the stash and leaves main checked out" '[ $code = 1 ] && echo "$o" | grep -q "in the stash" && [ "$(cat "$R/modules/delta/d.txt")" = up ] && git -C "$R" stash list | grep -q autostash && [ -z "$(git -C "$R" ls-files -u)" ]'
 
 head=$(git -C "$R" rev-parse HEAD) && echo local >> "$R/modules/alpha/a.txt" && echo new > "$R/modules/beta/new.txt"
+o=$(dot status); code=$?
+ok "status lists each checkout's uncommitted changes" '[ $code = 1 ] && echo "$o" | grep -qF "✗ uncommitted changes:" && echo "$o" | grep -qF " M modules/alpha/a.txt" && echo "$o" | grep -qF "?? modules/beta/new.txt"'
+ok "status with a module argument leaves out uncommitted changes" '! dot status gamma | grep -q uncommitted'
 o=$(dot push "alpha: keep the local edit"); code=$?
 ok "push opens a PR from a new branch with every uncommitted change" '[ $code = 0 ] && grep -q "gh pr create --head jon/alpha-keep-the-local-edit --base main --title alpha: keep the local edit" "$T/gh.log" && git -C "$R.git" show jon/alpha-keep-the-local-edit:modules/alpha/a.txt | grep -q local && git -C "$R.git" show jon/alpha-keep-the-local-edit:modules/beta/new.txt >/dev/null'
 ok "push leaves the checkout on main with its changes staged but not committed" '[ $code = 0 ] && [ "$(git -C "$R" rev-parse HEAD)" = "$head" ] && [ "$(git -C "$R" branch --show-current)" = main ] && git -C "$R" diff --cached --name-only | grep -q new.txt'
