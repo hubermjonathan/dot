@@ -55,7 +55,7 @@ scripts/test.sh   # runs bin/dot against a fixture repo and a temporary HOME
 | Module    | Description |
 |-----------|-------------|
 | `rectangle` | Rectangle window manager (grid resize + move-to-display) |
-| `agents`  | Coding agent config: installs Claude Code, links the global instructions (`instructions.md`, as `~/.claude/CLAUDE.md`), the hook scripts any agent can run (`hooks/`, as `~/.agents/hooks`), and, from `claude/`, Claude Code's `settings.json` (hook registrations, plugin marketplaces) and `scripts/` (statusline), creates `~/.agents/AGENTS.local.md`, and registers the [`blue-bubbles`](https://github.com/hubermjonathan/blue-bubbles) MCP server, which reads its URL from `BLUE_BUBBLES_URL` and its token from `BLUE_BUBBLES_TOKEN` |
+| `agents`  | Coding agent config: installs Claude Code, links the global instructions (`instructions.md`, as `~/.claude/CLAUDE.md`), the hook scripts any agent can run (`hooks/`, as `~/.agents/hooks`), and, from `claude/`, Claude Code's `settings.json` (hook registrations, plugin marketplaces) and `scripts/` (statusline, settings build), builds `~/.claude/settings.json` as [Claude Code settings](#claude-code-settings) describes, creates `~/.agents/AGENTS.local.md`, and registers the [`blue-bubbles`](https://github.com/hubermjonathan/blue-bubbles) MCP server, which reads its URL from `BLUE_BUBBLES_URL` and its token from `BLUE_BUBBLES_TOKEN` |
 | `apps`    | Brew + cask bundle: dust, xcodegen, xcodes; bitwarden, claude, google-chrome, spotify; Xcode through `xcodes` on install, unless an Xcode is already there |
 | `dot`     | The `dot.pull` launch agent, which runs `dot pull` every 30 minutes, and the `dot.load-pull` login agent, which loads it again after a restart |
 | `git`     | `.gitconfig` (incl. `core.excludesFile`), global `.gitignore`, `gh` CLI, `gh auth login` on provision, and GitHub's SSH host keys from `gh api meta` in `~/.ssh/known_hosts`, so git over SSH works without a prompt. `.gitconfig` sends every `https://github.com/` URL over SSH instead (`url.insteadOf`), for existing remotes and new clones alike |
@@ -130,6 +130,12 @@ Drop a `.zsh` file in `modules/zsh/conf.d/` — the directory is symlinked to `~
 `caf [on|off|status]` keeps the Mac awake: no idle sleep, no lid-close sleep, display on. The `dot.caf` LaunchDaemon does the work, so `caf` also turns on at every boot. `dot link zsh` copies `conf.d/caf.plist` to `/Library/LaunchDaemons/dot.caf.plist` with `sudo` and loads it, whenever the two differ or the job isn't loaded. `caf off` turns idle sleep and lid-close sleep back on until the next boot.
 
 `.zshenv` sources `~/.zshrc.secrets`, then `~/.zshenv.local`, the machine-local file for environment every shell needs, such as a JDK on `PATH`. zsh reads `.zshenv` in every shell, including the non-interactive `zsh -c` that agents run, so both reach those shells too.
+
+## Claude Code settings
+
+Claude Code reads one user settings file, `~/.claude/settings.json`, and a repo that `~/.dot.local` lists may need to add to it. So dot builds the file instead of linking it. Each repo links its part into `~/.claude/settings.d/`, as `agents` links `claude/settings.json` as `00-dot.json`, and runs `~/.claude/scripts/build-settings.sh` in a `post_link`. The script merges the files in name order. Objects merge key by key, and any other value in a later file replaces the earlier one. It writes the whole file each time, so a key that a repo deletes is gone after the next `dot link`.
+
+A change made in Claude Code, such as with `/plugin` or `/config`, lands only in the built file. The script keeps a copy of each build in `~/.local/state/dot/claude-settings.json`. When the live file differs from that copy, it holds a change made on this machine, so the script copies it to `~/.dotfiles-backup/agents/settings.json.<utc-time>` before it writes the new one. With no copy yet, as on the first build, the script compares the live file to the new build instead. To keep a change, add it to a repo's part.
 
 ## Layout
 

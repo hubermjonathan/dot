@@ -75,17 +75,6 @@ if [ -z "$effort" ]; then
   effort=$(jq -r '.effortLevel // empty' ~/.claude/settings.json 2>/dev/null)
 fi
 
-# settings state: ~/.claude/settings.json is a symlink into the dot repo, so
-# "uncommitted" covers every way it drifts — work tooling writing keys in, an
-# accidental /config change, or a keeper that still needs a commit.
-settings_state=""
-settings_link=$(readlink ~/.claude/settings.json 2>/dev/null)
-if [ -z "$settings_link" ]; then
-  settings_state="unlinked"
-elif [ -n "$(git -C "$(dirname "$settings_link")" --no-optional-locks status --porcelain -- "$settings_link" 2>/dev/null)" ]; then
-  settings_state="uncommitted"
-fi
-
 # dirty: single git call for tracked + untracked
 dirty=""
 if [ -n "$cwd" ]; then
@@ -171,15 +160,7 @@ if [ -n "$ctx_tokens" ] && [ "$ctx_tokens" != "null" ] && [ "$ctx_tokens" != "0"
 fi
 join_parts "${C_PIPE} › ${C_RESET}" "${line2_parts[@]}"; line2="$REPLY"
 
-# line 3: settings warning, only shown when settings.json drifts from the repo
-line3=""
-case "$settings_state" in
-  unlinked)    line3="${C_RED}🆘 settings not linked to repo${C_RESET}" ;;
-  uncommitted) line3="${C_YELLOW}📥 settings uncommitted${C_RESET}" ;;
-esac
-
-# emit: line 1 always; line 2 (model) and line 3 (warning) only when non-empty
+# emit: line 1 always; line 2 (model) only when non-empty
 out="$line1"
 [ -n "$line2" ] && out="${out}"$'\n'"${line2}"
-[ -n "$line3" ] && out="${out}"$'\n'"${line3}"
 printf '%b' "$out"
