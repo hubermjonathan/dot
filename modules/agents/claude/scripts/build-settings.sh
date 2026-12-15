@@ -13,7 +13,12 @@ jq -s 'reduce .[] as $f ({}; . * $f)' "$HOME"/.claude/settings.d/*.json >"$new"
 ref=$last; [ -f "$ref" ] || ref=$new
 if [ -e "$live" ] && ! same "$live" "$ref"; then
   bak=$HOME/.dotfiles-backup/agents/settings.json.$(date -u +%Y%m%dT%H%M%S)
-  mkdir -p "${bak%/*}" && cp -L "$live" "$bak" && echo "backed up $live to $bak"
+  mkdir -p "${bak%/*}"
+  [ ! -e "$bak" ]
+  cp -L "$live" "$bak"
+  echo "backed up $live to $bak"
 fi
-chmod 644 "$new" && mv -f "$new" "$live"
-mkdir -p "${last%/*}" && cp "$live" "$last"
+chmod 644 "$new"
+mv -f "$new" "$live"
+mkdir -p "${last%/*}"
+cp "$live" "$last"
